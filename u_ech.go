@@ -52,6 +52,13 @@ type GREASEEncryptedClientHelloExtension struct {
 	CandidatePayloadLens  []uint16 // Pre-encryption. If 0, will pick 128(+16=144)
 	payload               []byte   // payload should be calculated ONCE and stored here, HRR will reuse this
 
+	// RandomEncapsulatedKey makes an empty EncapsulatedKey uniformly random
+	// bytes of an X25519 public key's length, as NSS (Firefox) sends it, in
+	// place of a fresh X25519 public key, as BoringSSL (Chrome) sends it. A
+	// public key always has the top bit of its last byte clear; Firefox's enc
+	// has it set in half of its hellos.
+	RandomEncapsulatedKey bool
+
 	initOnce sync.Once
 
 	UnimplementedECHExtension
@@ -108,6 +115,13 @@ func (g *GREASEEncryptedClientHelloExtension) init() error {
 			// aead = hpke.AEAD(g.cipherSuite.AeadId)
 		}
 
+		if len(g.EncapsulatedKey) == 0 && g.RandomEncapsulatedKey {
+			g.EncapsulatedKey = make([]byte, len(dummyX25519PublicKey))
+			if _, err := rand.Read(g.EncapsulatedKey); err != nil {
+				initErr = fmt.Errorf("tls: grease ech: failed to generate random enc: %w", err)
+				return
+			}
+		}
 		if len(g.EncapsulatedKey) == 0 {
 			// kem := uint16(defaultHpkeKem)
 

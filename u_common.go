@@ -616,7 +616,7 @@ var (
 	HelloRandomizedNoALPN = ClientHelloID{helloRandomizedNoALPN, helloAutoVers, nil, nil}
 
 	// The rest will will parrot given browser.
-	HelloFirefox_Auto = HelloFirefox_148
+	HelloFirefox_Auto = HelloFirefox_156
 	HelloFirefox_55   = ClientHelloID{helloFirefox, "55", nil, nil}
 	HelloFirefox_56   = ClientHelloID{helloFirefox, "56", nil, nil}
 	HelloFirefox_63   = ClientHelloID{helloFirefox, "63", nil, nil}
@@ -626,6 +626,9 @@ var (
 	HelloFirefox_105  = ClientHelloID{helloFirefox, "105", nil, nil}
 	HelloFirefox_120  = ClientHelloID{helloFirefox, "120", nil, nil}
 	HelloFirefox_148  = ClientHelloID{helloFirefox, "148", nil, nil}
+	// Firefox 156 and later: 156.0.1, 160.0 and 162.0 send the same fresh
+	// ClientHello. See testdata/browser_captures.md.
+	HelloFirefox_156 = ClientHelloID{helloFirefox, "156", nil, nil}
 
 	HelloChrome_Auto        = HelloChrome_155
 	HelloChrome_58          = ClientHelloID{helloChrome, "58", nil, nil}
@@ -663,17 +666,22 @@ var (
 	// the Chrome Root Store trust anchor IDs. See testdata/chrome155_clienthello.md.
 	HelloChrome_155 = ClientHelloID{helloChrome, "155", nil, nil}
 
-	HelloIOS_Auto = HelloIOS_14
+	HelloIOS_Auto = HelloIOS_26
 	HelloIOS_11_1 = ClientHelloID{helloIOS, "111", nil, nil} // legacy "111" means 11.1
 	HelloIOS_12_1 = ClientHelloID{helloIOS, "12.1", nil, nil}
 	HelloIOS_13   = ClientHelloID{helloIOS, "13", nil, nil}
 	HelloIOS_14   = ClientHelloID{helloIOS, "14", nil, nil}
+	// Safari on iOS 26 sends the hello of HelloSafari_26_3: an iPhone's Safari
+	// 26.6.1 has the JA4 of Safari 27.3 on macOS (t13d2013h2_a09f3c656075_7f0f34a4126d).
+	HelloIOS_26 = ClientHelloID{helloIOS, "26", nil, nil}
 
 	HelloAndroid_11_OkHttp = ClientHelloID{helloAndroid, "11", nil, nil}
 
-	HelloEdge_Auto = HelloEdge_85 // HelloEdge_106 seems to be incompatible with this library
+	HelloEdge_Auto = HelloEdge_157
 	HelloEdge_85   = ClientHelloID{helloEdge, "85", nil, nil}
-	HelloEdge_106  = ClientHelloID{helloEdge, "106", nil, nil}
+	HelloEdge_106  = ClientHelloID{helloEdge, "106", nil, nil} // seems to be incompatible with this library
+	// Edge 157.0.4341.60: HelloChrome_155 without trust_anchors. See testdata/browser_captures.md.
+	HelloEdge_157 = ClientHelloID{helloEdge, "157", nil, nil}
 
 	HelloSafari_Auto = HelloSafari_26_3
 	HelloSafari_16_0 = ClientHelloID{helloSafari, "16.0", nil, nil}

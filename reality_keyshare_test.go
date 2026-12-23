@@ -67,7 +67,7 @@ func TestRealityRequireX25519MLKEM768(t *testing.T) {
 // Browser fingerprints with post-quantum key shares must pass the strict
 // check, so REALITY clients using them work with RequireX25519MLKEM768.
 func TestRealityClientPeerPubParrots(t *testing.T) {
-	for _, id := range []ClientHelloID{HelloChrome_Auto, HelloFirefox_Auto, HelloSafari_Auto, HelloFirefox_148, HelloSafari_26_3} {
+	for _, id := range []ClientHelloID{HelloChrome_Auto, HelloFirefox_Auto, HelloSafari_Auto, HelloEdge_Auto, HelloIOS_Auto, HelloFirefox_148, HelloSafari_26_3} {
 		uconn := UClient(&net.TCPConn{}, &Config{ServerName: realityTestServerName}, id)
 		if err := uconn.BuildHandshakeState(); err != nil {
 			t.Fatalf("%v: %v", id, err)
